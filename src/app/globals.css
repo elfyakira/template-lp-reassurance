@@ -1,0 +1,227 @@
+@import "tailwindcss";
+
+:root {
+  /* Brand - ターコイズ */
+  --color-primary: #16B6B8;
+  --color-primary-light: #3DC8CA;
+  --color-primary-dark: #0E9A9C;
+
+  /* Sub - ブルー */
+  --color-sub: #4DA6D8;
+  --color-sub-light: #7BBFE5;
+
+  /* Accent - オレンジ（CTA専用） */
+  --color-accent: #FF6A3D;
+  --color-accent-hover: #E85A2F;
+
+  /* Background */
+  --color-bg-primary: #FFFFFF;
+  --color-bg-section: #F4FBFB;
+
+  /* Text */
+  --color-text-primary: #1E293B;
+  --color-text-secondary: #475569;
+  --color-text-muted: #94A3B8;
+
+  /* Border */
+  --color-border: #E2E8F0;
+  --color-border-light: #F1F5F9;
+}
+
+@theme inline {
+  --color-primary: var(--color-primary);
+  --color-primary-light: var(--color-primary-light);
+  --color-primary-dark: var(--color-primary-dark);
+  --color-sub: var(--color-sub);
+  --color-sub-light: var(--color-sub-light);
+  --color-accent: var(--color-accent);
+  --color-bg-section: var(--color-bg-section);
+  --color-text-primary: var(--color-text-primary);
+  --color-text-secondary: var(--color-text-secondary);
+  --color-text-muted: var(--color-text-muted);
+  --color-border: var(--color-border);
+
+  --font-sans: var(--font-noto-sans), sans-serif;
+  --font-serif: var(--font-noto-serif), serif;
+}
+
+/* Base */
+body {
+  background: var(--color-bg-primary);
+  color: var(--color-text-primary);
+  font-family: var(--font-sans);
+  line-height: 1.9;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+::selection {
+  background-color: var(--color-primary);
+  color: white;
+}
+
+::-webkit-scrollbar {
+  width: 4px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-primary);
+  border-radius: 2px;
+}
+
+/* Typography */
+.font-serif {
+  font-family: var(--font-serif);
+}
+
+/* CTA Button - オレンジ、CTAにのみ使用 */
+.btn-cta {
+  background-color: var(--color-accent);
+  color: white;
+  font-weight: 700;
+  border-radius: 9999px;
+  transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+  box-shadow: 0 4px 14px rgba(255, 106, 61, 0.35);
+}
+
+.btn-cta:hover {
+  background-color: var(--color-accent-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(255, 106, 61, 0.45);
+}
+
+.btn-cta:active {
+  transform: translateY(0);
+}
+
+/* Micro copy under CTA */
+.cta-micro {
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+  margin-top: 0.5rem;
+}
+
+/* Section spacing - mobile first */
+.section-spacing {
+  padding: 3.5rem 0;
+}
+
+@media (min-width: 768px) {
+  .section-spacing {
+    padding: 5rem 0;
+  }
+}
+
+/* Empathy list item */
+.empathy-item {
+  padding: 1rem 1.25rem;
+  border-left: 3px solid var(--color-primary);
+  background: var(--color-bg-section);
+  border-radius: 0 8px 8px 0;
+  margin-bottom: 0.75rem;
+}
+
+/* Feature card (差別化セクション) */
+.feature-card {
+  background: white;
+  border-radius: 12px;
+  padding: 1.5rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  border: 1px solid var(--color-border-light);
+}
+
+/* Future item */
+.future-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 1rem 0;
+}
+
+.future-icon {
+  flex-shrink: 0;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* FAQ */
+.faq-item {
+  border-bottom: 1px solid var(--color-border);
+}
+
+/* Trust company card */
+.trust-card {
+  background: var(--color-bg-section);
+  border-radius: 12px;
+  padding: 2rem;
+  text-align: center;
+}
+
+/* Floating CTA for mobile */
+.floating-cta-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 50;
+  background: rgba(255, 255, 255, 0.97);
+  backdrop-filter: blur(10px);
+  border-top: 1px solid var(--color-border);
+  padding: 0.75rem 1rem;
+}
+
+/* Step indicator */
+.step-dots {
+  display: flex;
+  gap: 0.5rem;
+  justify-content: center;
+  margin-bottom: 1.5rem;
+}
+
+.step-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-border);
+}
+
+.step-dot.active {
+  background: var(--color-primary);
+  width: 24px;
+  border-radius: 4px;
+}
+
+/* Animations */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.6s ease-out forwards;
+}
+
+@keyframes pulse-soft {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.03); }
+}
+
+.animate-pulse-soft {
+  animation: pulse-soft 2s ease-in-out infinite;
+}

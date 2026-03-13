@@ -1,0 +1,9 @@
+export { default as HeroSection } from "./01_HeroSection";
+export { default as AnxietySection } from "./02_AnxietySection";
+export { default as PreemptiveSection } from "./03_PreemptiveSection";
+export { default as DifferentiatorSection } from "./04_DifferentiatorSection";
+export { default as FutureSection } from "./05_FutureSection";
+export { default as EasyRegistrationSection } from "./06_EasyRegistrationSection";
+export { default as TrustSection } from "./07_TrustSection";
+export { default as FAQSection } from "./08_FAQSection";
+export { default as ClosingCTASection } from "./09_ClosingCTASection";
